@@ -1,0 +1,273 @@
+:root {
+  --bg: #020713;
+  --text-main: #f5f7ff;
+  --text-muted: rgba(230, 236, 255, 0.82);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-main);
+  overflow: hidden;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.earth-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.earth-map {
+  position: absolute;
+  background-image: url('https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74393/world.topo.bathy.200412.3x5400x2700.jpg');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 9999px;
+  box-shadow:
+    0 0 52px rgba(62, 164, 255, 0.3),
+    0 0 120px rgba(25, 88, 180, 0.2);
+  filter: saturate(1.15) contrast(1.08) brightness(0.95);
+  transform: rotate(-18deg);
+  transform-origin: center;
+}
+
+.left-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(2, 8, 20, 0.9) 0%, rgba(2, 8, 20, 0.72) 23%, rgba(2, 8, 20, 0.3) 52%, rgba(2, 8, 20, 0.08) 76%, rgba(2, 8, 20, 0) 100%),
+    radial-gradient(circle at 10% 12%, rgba(18, 36, 85, 0.45) 0%, transparent 44%);
+}
+
+.title-top-left {
+  position: fixed;
+  top: 9vh;
+  left: 2.8vw;
+  z-index: 12;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 2.35rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.28);
+  max-width: 38vw;
+}
+
+.sidebar {
+  position: fixed;
+  left: 2.8vw;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.3vh, 30px);
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+}
+
+.sidebar-link {
+  color: rgba(240, 246, 255, 0.86);
+  text-decoration: none;
+  font-size: clamp(1.15rem, 2.2vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  transition: color 0.24s ease, text-shadow 0.24s ease, transform 0.24s ease;
+  width: fit-content;
+}
+
+.sidebar-link:hover {
+  color: #fff;
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.78);
+  transform: translateX(3px);
+}
+
+.sidebar-link.active {
+  color: #86c5ff;
+  text-shadow:
+    0 0 8px rgba(104, 193, 255, 0.96),
+    0 0 18px rgba(47, 147, 255, 0.86);
+}
+
+.hero {
+  position: fixed;
+  right: min(5.2vw, 88px);
+  top: 66%;
+  transform: translateY(-50%);
+  z-index: 12;
+  max-width: min(39vw, 720px);
+  text-align: right;
+  pointer-events: none;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 5.2vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #9d2324;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(168, 36, 34, 0.32);
+}
+
+.hero p {
+  margin: clamp(8px, 1.8vh, 20px) 0 0;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1rem, 3vw, 3rem);
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(248, 251, 255, 0.95);
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.18);
+}
+
+.overview-card {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(16px, 4vh, 36px);
+  transform: translateX(-50%);
+  width: min(900px, 78vw);
+  z-index: 12;
+  background: linear-gradient(120deg, rgba(12, 28, 62, 0.3), rgba(255, 255, 255, 0.07));
+  border: 1px solid rgba(183, 216, 255, 0.32);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 10px 34px rgba(0, 0, 0, 0.36),
+    inset 0 0 18px rgba(149, 196, 255, 0.12);
+  padding: clamp(14px, 2.3vw, 24px) clamp(18px, 3.2vw, 32px);
+}
+
+.overview-card h3 {
+  margin: 0 0 8px;
+  font-family: 'Orbitron', sans-serif;
+  color: #84c6ff;
+  letter-spacing: 0.07em;
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.overview-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: clamp(1rem, 1.45vw, 1.28rem);
+  line-height: 1.44;
+}
+
+.map-marker {
+  position: fixed;
+  z-index: 11;
+  transform: translate(-50%, -100%);
+  filter: drop-shadow(0 0 12px rgba(210, 58, 49, 0.86));
+  pointer-events: none;
+}
+
+.map-pin {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: linear-gradient(140deg, #cb3932, #7d1f20 70%);
+  box-shadow: 0 0 18px rgba(195, 51, 44, 0.72);
+}
+
+.map-pin::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: rotate(45deg);
+  background: #f7f9ff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
+}
+
+.map-ripple {
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(223, 63, 56, 0.88);
+  transform: translateX(-50%);
+  animation: ripple 2s ease-out infinite;
+}
+
+@keyframes ripple {
+  0% {
+    transform: translateX(-50%) scale(0.65);
+    opacity: 0.94;
+  }
+  80% {
+    transform: translateX(-50%) scale(3.8);
+    opacity: 0.08;
+  }
+  100% {
+    transform: translateX(-50%) scale(4.1);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    right: 4.2vw;
+    top: 64%;
+    max-width: 55vw;
+  }
+
+  .title-top-left {
+    max-width: 58vw;
+  }
+}
+
+@media (max-width: 820px) {
+  .sidebar {
+    left: 18px;
+    gap: 12px;
+  }
+
+  .title-top-left {
+    left: 18px;
+  }
+
+  .hero {
+    top: auto;
+    bottom: 26vh;
+    right: 20px;
+    transform: none;
+    max-width: 62vw;
+  }
+
+  .overview-card {
+    width: calc(100vw - 26px);
+  }
+}
