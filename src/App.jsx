@@ -1,52 +1,25 @@
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { ROUTES } from './config/routes';
-import EarthScene from './components/EarthScene';
-import HeroSection from './components/HeroSection';
-import OverviewCard from './components/OverviewCard';
-import Sidebar from './components/Sidebar';
-
-function RouteLayer() {
-  const { pathname } = useLocation();
-  const currentRoute = ROUTES.find((route) => route.path === pathname);
-
-  if (!currentRoute) {
-    return <Navigate to="/" replace />;
-  }
-
-  return (
-    <>
-      <header className="title-top-left">Energetics and Propulsion Laboratory</header>
-      <Sidebar />
-
-      {currentRoute.isHome ? (
-        <>
-          <HeroSection
-            heading="IIT HYDERABAD"
-            subtitle="Advancing Energetics and Propulsion for Next-Generation Aerospace Systems"
-          />
-          <OverviewCard>
-            The Energetics and Propulsion Laboratory drives next-generation aerospace innovation across energetic
-            materials, high-speed propulsion, combustion science, and systems integration for future flight systems.
-          </OverviewCard>
-        </>
-      ) : (
-        <HeroSection
-          heading={currentRoute.title}
-          subtitle="Dummy content route following the reference website routing structure."
-        />
-      )}
-    </>
-  );
-}
+import React from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import AwardsPage from './pages/AwardsPage';
+import CoursesPage from './pages/CoursesPage';
+import HomePage from './pages/HomePage';
+import JoinUsPage from './pages/JoinUsPage';
+import ProjectsPage from './pages/ProjectsPage';
+import PublicationsPage from './pages/PublicationsPage';
+import TeamPage from './pages/TeamPage';
 
 export default function App() {
   return (
     <main className="app-shell">
-      <EarthScene />
       <Routes>
-        {ROUTES.map((route) => (
-          <Route key={route.path} path={route.path} element={<RouteLayer />} />
-        ))}
+        <Route path="/" element={<HomePage />} />
+        <Route path="/team" element={<TeamPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/publications" element={<PublicationsPage />} />
+        <Route path="/awards" element={<AwardsPage />} />
+        <Route path="/courses" element={<CoursesPage />} />
+        <Route path="/join-us" element={<JoinUsPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </main>
   );
